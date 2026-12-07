@@ -1,0 +1,22 @@
+name: CI/CD Pipeline
+on:
+  push:
+    branches:
+      - main
+jobs:
+  deploy-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: |
+          terraform init
+          terraform validate
+          terraform apply -auto-approve
+      - run: |
+          docker ps 
+          chmod +x test.sh
+          ./test.sh
+      - name: Destroy infrastructure
+        if: always()
+        run: terraform destroy -auto-approve

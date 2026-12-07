@@ -9,8 +9,11 @@ terraform {
 provider "docker" {}
 
 resource "docker_image" "nginx" {
-  name         = "nginx:latest"
-  keep_locally = false
+  name         = "ecsons-custom-web:latest"
+  keep_locally = true
+  build {
+    context = path.module
+  }
 }
 
 resource "docker_container" "nginx" {
