@@ -3,8 +3,8 @@
 ## Option 4: Automated Infrastructure Validation
 
 ## Overview
-- Terraform is used to provision an Nginx container named `web` with a bind-mounted site/index.html file, as well as an Alpine container named `test-client` and a custom Docker network named `usf-app-net`. Then `test.sh` verifies the container-name HTTP communication and then returns exit code 0 if successful, or exit code 1 if unsuccessful.
-- .github/workflows/ci-cd.yml now automates, builds, and tests the Terraform & Docker IaC project using GitHub Actions.
+- Terraform is used to provision an Nginx container named `web` with a bind-mounted `site/index.html` file, as well as an Alpine container named `test-client` and a custom Docker network named `usf-app-net`. Then `test.sh` verifies the container-name HTTP communication and then returns exit code 0 if successful, or exit code 1 if unsuccessful.
+- `.github/workflows/ci-cd.yml` now automates, builds, and tests the Terraform & Docker IaC project using GitHub Actions.
 
 ## Prerequisites
 - Terraform
